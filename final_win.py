@@ -88,13 +88,13 @@ class FinalWin(QWidget):
 
     def initUI(self):
         ''' creates graphic elements '''
-        # self.workh_text = QLabel(txt_workheart)
-        # self.index_text = QLabel(txt_index)
+        self.workh_text = QLabel(txt_workheart)
+        self.index_text = QLabel(txt_index)
 
-        # self.layout_line = QVBoxLayout()
-        # self.layout_line.addWidget(self.index_text, alignment = Qt.AlignCenter)
-        # self.layout_line.addWidget(self.workh_text, alignment = Qt.AlignCenter)        
-        # self.setLayout(self.layout_line)
+        self.layout_line = QVBoxLayout()
+        self.layout_line.addWidget(self.index_text, alignment = Qt.AlignCenter)
+        self.layout_line.addWidget(self.workh_text, alignment = Qt.AlignCenter)        
+        self.setLayout(self.layout_line)
 
         self.work_text = QLabel(txt_workheart + self.results())
         self.index_text = QLabel(txt_index + str(self.index))
