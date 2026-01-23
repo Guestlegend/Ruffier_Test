@@ -34,6 +34,11 @@ class TestWin(QWidget):
     def connects(self):
         self.btn_next.clicked.connect(self.next_click)
 
+        self.btn_test1.clicked.connect(self.start_test1)
+        self.btn_test2.clicked.connect(self.start_test2)
+        self.btn_test3.clicked.connect(self.start_test3)
+
+
     ''' sets what the window will look like (label, size, location) '''
     def set_appear(self):
         self.setWindowTitle(txt_title)
@@ -88,24 +93,46 @@ class TestWin(QWidget):
         self.setLayout(self.h_line)
 
         self.timer = QTimer(self)
-        self.timer1 = 15
-        self.timer2 = 45
-        if self.btn_test1.clicked.connect(self.start_timer):
-            self.timer.timeout.connect(self.update_timer1)
-        if self.btn_test2.clicked.connect(self.start_timer):
-            self.timer.timeout.connect(self.update_timer2)
+
+        # self.timer1 = 15
+        # self.timer2 = 45
+
+        self.timer.timeout.connect(self.update_timer1)
+        self.time_left = 0
+
+        # if self.btn_test1.clicked.connect(self.start_timer):
+        #     self.timer.timeout.connect(self.update_timer1)
+        # if self.btn_test2.clicked.connect(self.start_timer):
+        #     self.timer.timeout.connect(self.update_timer1)
         
-    def start_timer(self):
+
+    def start_test1(self):
+        self.start_timer(15)
+
+    def start_test2(self):
+        self.start_timer(45)
+
+    def start_test3(self):
+        self.start_timer(60)
+    
+    def start_timer(self, seconds):
+        self.timer.stop()
+        self.time_left = seconds
+        self.update_label()
         self.timer.start(1000)  # Interval 1000ms = 1 detik
     
     def update_timer1(self):
-        self.timer1 -= 1
-        self.text_timer.setText("00:00:" + str(self.timer1))
-        if self.timer1 <= 0:
+        self.time_left -= 1
+        self.text_timer.setText("00:00:" + str(self.time_left))
+        if self.time_left <= 0:
             self.timer.stop()
-    
-    def update_timer2(self):
-        self.timer2 -= 1
-        self.text_timer.setText(str(self.timer2))
-        if self.timer2 <= 0:
-            self.timer.stop()
+      
+
+    def update_label(self):
+        self.text_timer.setText(f"00:00:{self.time_left:02d}")
+
+    # def update_timer2(self):
+    #     self.timer2 -= 1
+    #     self.text_timer.setText(str(self.timer2))
+    #     if self.timer2 <= 0:
+    #         self.timer.stop()
