@@ -9,6 +9,12 @@ from PyQt5.QtWidgets import (
 from instr import *
 from final_win import *
 
+class Experiment():
+    def __init__(self, age, test1, test2, test3):
+        self.age = int(age)
+        self.test1 = int(test1)
+        self.test2 = int(test2)
+        self.test3 = int(test3)
 
 class TestWin(QWidget):
     def __init__(self):
@@ -28,11 +34,36 @@ class TestWin(QWidget):
         self.show()
     
     def next_click(self):
-        self.tw = FinalWin()
+        self.exp = Experiment(self.line_age.text(), self.line_test1.text(), self.line_test2.text(), self.line_test3.text())
+        self.tw = FinalWin(self.exp)
         self.hide()
 
     def connects(self):
         self.btn_next.clicked.connect(self.next_click)
+        self.btn_test1.clicked.connect(self.start_test1)
+        self.btn_test2.clicked.connect(self.start_test2)
+        self.btn_test3.clicked.connect(self.start_test3)
+
+    def start_timer(self, second):
+        self.time_left = second
+        self.text_timer.setText(f"00:00:{self.time_left:02d}")
+        self.timer.start(1000)  # Interval 1000ms = 1 detik
+
+    def start_test1(self):
+        self.start_timer(15)
+    
+    def start_test2(self):
+        self.start_timer(45)  # Interval 1000ms = 1 detik
+
+    def start_test3(self):
+        self.start_timer(60)  # Interval 1000ms = 1 detik
+    
+    def update_timer(self):
+        self.time_left -= 1
+        # self.text_timer.setText("00:00:" + str(self.time_left))
+        self.text_timer.setText(f"00:00:{self.time_left:02d}")
+        if self.time_left <= 0:
+            self.timer.stop()
 
     ''' sets what the window will look like (label, size, location) '''
     def set_appear(self):
@@ -56,13 +87,9 @@ class TestWin(QWidget):
         self.text_timer = QLabel(txt_timer)
 
         self.line_name = QLineEdit(txt_hintname)
-
         self.line_age = QLineEdit(txt_hintage)
-
         self.line_test1 = QLineEdit(txt_hinttest1)
-
         self.line_test2 = QLineEdit(txt_hinttest2)
-
         self.line_test3 = QLineEdit(txt_hinttest3)
 
         self.l_line = QVBoxLayout()
@@ -88,24 +115,6 @@ class TestWin(QWidget):
         self.setLayout(self.h_line)
 
         self.timer = QTimer(self)
-        self.timer1 = 15
-        self.timer2 = 45
-        if self.btn_test1.clicked.connect(self.start_timer):
-            self.timer.timeout.connect(self.update_timer1)
-        if self.btn_test2.clicked.connect(self.start_timer):
-            self.timer.timeout.connect(self.update_timer2)
-        
-    def start_timer(self):
-        self.timer.start(1000)  # Interval 1000ms = 1 detik
-    
-    def update_timer1(self):
-        self.timer1 -= 1
-        self.text_timer.setText("00:00:" + str(self.timer1))
-        if self.timer1 <= 0:
-            self.timer.stop()
-    
-    def update_timer2(self):
-        self.timer2 -= 1
-        self.text_timer.setText(str(self.timer2))
-        if self.timer2 <= 0:
-            self.timer.stop()
+
+        self.timer.timeout.connect(self.update_timer)
+        self.time_left = 0

@@ -1,30 +1,3 @@
-"""
-win_x, win_y = 200, 100
-win_width, win_height = 1000, 600
-
-txt_hello = ''
-txt_next = ''
-txt_instruction = '' 
-txt_title = ''
-txt_name = ''
-txt_hintname = ""
-txt_hintage = ""
-txt_test1 = ''
-txt_test2 = ''
-txt_test3 = ''
-txt_sendresults = ''
-txt_hinttest1 = '0'
-txt_hinttest2 = '0'
-txt_hinttest3 = '0'
-txt_starttest1 = ''
-txt_starttest2 = ''
-txt_starttest3 = ''
-
-txt_age = ''
-txt_finalwin = ''
-txt_index = ''
-txt_workheart = ''
-"""
 win_x, win_y = 200, 100
 win_width, win_height = 1000, 600
 
@@ -54,6 +27,11 @@ txt_starttest2 = 'Start doing squats'
 txt_starttest3 = 'Start the final test'
 txt_timer = ''
 
+txt_res1 = 'Low'
+txt_res2 = 'Satisfactory'
+txt_res3 = 'Average'
+txt_res4 = 'Above Average'
+txt_res5 = 'High'
 
 txt_age = 'Full years:'
 txt_finalwin = 'Results'

@@ -10,11 +10,13 @@ from PyQt5.QtWidgets import (
        QPushButton, QLabel, QListWidget, QLineEdit)
       
 from instr import *
+from second_win import *
 
 class FinalWin(QWidget):
-    def __init__(self):
+    def __init__(self, exp):
         ''' the window in which the survey is being conducted '''
         super().__init__()
+        self.exp = exp
         self.initUI()
         self.set_appear()
         self.show()
@@ -25,7 +27,7 @@ class FinalWin(QWidget):
             self.index = 0
             return "there is no data for this age"
         
-        self.index = (4 * (int(self.exp.t1) + int(self.exp.t2) + int(self.exp.t3)) - 200) / 10
+        self.index = (4 * (int(self.exp.test1) + int(self.exp.test2) + int(self.exp.test3)) - 200) / 10
 
         if self.exp.age == 7 or self.exp.age == 8:
             if self.index >= 21:
@@ -88,16 +90,9 @@ class FinalWin(QWidget):
 
     def initUI(self):
         ''' creates graphic elements '''
-        self.workh_text = QLabel(txt_workheart)
-        self.index_text = QLabel(txt_index)
-
-        self.layout_line = QVBoxLayout()
-        self.layout_line.addWidget(self.index_text, alignment = Qt.AlignCenter)
-        self.layout_line.addWidget(self.workh_text, alignment = Qt.AlignCenter)        
-        self.setLayout(self.layout_line)
-
         self.work_text = QLabel(txt_workheart + self.results())
         self.index_text = QLabel(txt_index + str(self.index))
+        
         self.layout_line = QVBoxLayout()
         self.layout_line.addWidget(self.index_text, alignment = Qt.AlignCenter)
         self.layout_line.addWidget(self.work_text, alignment = Qt.AlignCenter)        
